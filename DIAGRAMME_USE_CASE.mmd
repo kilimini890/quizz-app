@@ -1,0 +1,41 @@
+flowchart LR
+    Utilisateur["Utilisateur"]
+    Admin["Administrateur"]
+
+    UC1(("Créer un compte"))
+    UC2(("Se connecter"))
+    UC3(("Se déconnecter"))
+    UC4(("Consulter les catégories"))
+    UC5(("Choisir une catégorie"))
+    UC6(("Choisir un niveau"))
+    UC7(("Passer un quiz"))
+    UC8(("Répondre aux questions"))
+    UC9(("Gérer le timer"))
+    UC10(("Voir le résultat"))
+    UC11(("Débloquer le niveau suivant"))
+    UC12(("Consulter l'historique"))
+    UC13(("Consulter le classement"))
+    UC14(("Gérer les catégories"))
+    UC15(("Gérer les questions"))
+    UC16(("Gérer les choix"))
+    UC17(("Consulter les tentatives"))
+
+    Utilisateur --> UC1
+    Utilisateur --> UC2
+    Utilisateur --> UC3
+    Utilisateur --> UC4
+    Utilisateur --> UC5
+    Utilisateur --> UC6
+    Utilisateur --> UC7
+    Utilisateur --> UC10
+    Utilisateur --> UC12
+    Utilisateur --> UC13
+
+    UC7 --> UC8
+    UC7 --> UC9
+    UC10 --> UC11
+
+    Admin --> UC14
+    Admin --> UC15
+    Admin --> UC16
+    Admin --> UC17

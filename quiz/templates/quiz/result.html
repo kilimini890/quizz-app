@@ -1,0 +1,18 @@
+{% extends "quiz/base.html" %}
+{% block title %}Résultat{% endblock %}
+{% block content %}
+<section class="result-panel">
+    <p>{{ attempt.category.name }} - {{ attempt.get_difficulty_display }}</p>
+    <h1>{{ attempt.score }} / {{ attempt.total_questions }}</h1>
+    <strong>{{ attempt.percentage }}%</strong>
+    {% if attempt.percentage >= passing_score %}
+        <p>Bravo, le niveau suivant est débloqué quand il existe.</p>
+    {% else %}
+        <p>Score requis pour débloquer la suite: {{ passing_score }}%.</p>
+    {% endif %}
+    <div class="actions">
+        <a class="primary" href="{% url 'dashboard' %}">Retour aux catégories</a>
+        <a href="{% url 'history' %}">Voir l'historique</a>
+    </div>
+</section>
+{% endblock %}

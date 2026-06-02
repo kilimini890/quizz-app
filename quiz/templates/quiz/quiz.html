@@ -1,0 +1,54 @@
+{% extends "quiz/base.html" %}
+{% block title %}{{ category.name }}{% endblock %}
+{% block content %}
+<section class="quiz-shell">
+    <div class="quiz-header">
+        <div>
+            <p>{{ category.name }}</p>
+            <h1>Niveau {{ difficulty_label }}</h1>
+        </div>
+        <div class="timer" id="timer" data-seconds="{{ total_seconds }}">{{ total_seconds }}s</div>
+    </div>
+
+    <form method="post" id="quiz-form">
+        {% csrf_token %}
+        {% for question in questions %}
+            <fieldset class="question">
+                <legend>{{ forloop.counter }}. {{ question.text }}</legend>
+                {% for choice in question.choices.all %}
+                    <label class="choice">
+                        <input type="radio" name="question_{{ question.id }}" value="{{ choice.id }}">
+                        <span>{{ choice.text }}</span>
+                    </label>
+                {% endfor %}
+            </fieldset>
+        {% empty %}
+            <p>Pas encore de questions pour ce niveau.</p>
+        {% endfor %}
+        <button class="primary" type="submit">Valider mes réponses</button>
+    </form>
+</section>
+
+<script>
+    const timer = document.querySelector("#timer");
+    const form = document.querySelector("#quiz-form");
+    let remaining = Number(timer.dataset.seconds || 0);
+
+    function renderTimer() {
+        const minutes = Math.floor(remaining / 60);
+        const seconds = String(remaining % 60).padStart(2, "0");
+        timer.textContent = minutes > 0 ? `${minutes}:${seconds}` : `${remaining}s`;
+        timer.classList.toggle("urgent", remaining <= 15);
+    }
+
+    renderTimer();
+    const interval = setInterval(() => {
+        remaining -= 1;
+        renderTimer();
+        if (remaining <= 0) {
+            clearInterval(interval);
+            form.submit();
+        }
+    }, 1000);
+</script>
+{% endblock %}

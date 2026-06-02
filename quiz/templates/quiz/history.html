@@ -1,0 +1,30 @@
+{% extends "quiz/base.html" %}
+{% block title %}Historique{% endblock %}
+{% block content %}
+<section class="section-heading">
+    <p>Vos tentatives</p>
+    <h1>Historique des scores</h1>
+</section>
+<table>
+    <thead>
+        <tr>
+            <th>Date</th>
+            <th>Catégorie</th>
+            <th>Niveau</th>
+            <th>Score</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for attempt in attempts %}
+            <tr>
+                <td>{{ attempt.created_at|date:"d/m/Y H:i" }}</td>
+                <td>{{ attempt.category.name }}</td>
+                <td>{{ attempt.get_difficulty_display }}</td>
+                <td>{{ attempt.score }}/{{ attempt.total_questions }} ({{ attempt.percentage }}%)</td>
+            </tr>
+        {% empty %}
+            <tr><td colspan="4">Aucune tentative pour le moment.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends "quiz/base.html" %}
+{% block title %}Classement{% endblock %}
+{% block content %}
+<section class="section-heading">
+    <p>Meilleurs utilisateurs</p>
+    <h1>Classement général</h1>
+</section>
+<table>
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Utilisateur</th>
+            <th>Score total</th>
+            <th>Tentatives</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for row in rows %}
+            <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ row.user__username }}</td>
+                <td>{{ row.total_score }}</td>
+                <td>{{ row.attempts }}</td>
+            </tr>
+        {% empty %}
+            <tr><td colspan="4">Le classement apparaîtra après les premières tentatives.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
